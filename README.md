@@ -56,6 +56,36 @@ The project combines data cleaning, NLP-based skill extraction, DuckDB analytics
 - Pytest
 - Ruff
 
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A["Raw Job Datasets<br/>LinkedIn CSV + Naukri CSV"]
+    B["Data Cleaning & Preprocessing<br/>Pandas"]
+    C["Skill Extraction Engine<br/>spaCy PhraseMatcher + Skill Taxonomy"]
+    D[("DuckDB Database<br/>Jobs + Job Skills")]
+    E["Analytics Engine<br/>Top Skills + Monthly Trends<br/>Skill Co-occurrence"]
+    F["Resume Parser<br/>PDF / TXT - pdfplumber"]
+    G["Resume Matcher<br/>70% Skill Coverage<br/>30% TF-IDF Similarity"]
+    H["Streamlit Dashboard"]
+    I["Skill Demand Dashboard"]
+    J["Resume Matching Results"]
+
+    A --> B
+    B --> C
+    B --> D
+    C --> D
+    D --> E
+    E --> H
+    F --> G
+    G --> J
+    H --> I
+    J --> H
+```
+
+
+
 ## Project Structure
 
 ```text
