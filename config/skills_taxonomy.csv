@@ -1,0 +1,17 @@
+
+skill,category,aliases
+python,Programming,python3|py
+sql,Data,mysql|postgresql|postgres|t-sql|pl/sql
+java,Programming,core java|java8
+javascript,Programming,js|ecmascript
+react,Frontend,react.js|reactjs
+node.js,Backend,nodejs|node
+aws,Cloud,amazon web services
+kubernetes,DevOps,k8s
+machine learning,AI/ML,ml
+power bi,BI,powerbi
+excel,BI,ms excel|advanced excel
+spark,Data,apache spark|pyspark
+rest api,Backend,rest|restful|rest apis
+communication,Soft Skill,communication skills
+tableau,BI,tableau desktop|tableau prep
