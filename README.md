@@ -1,247 +1,162 @@
-\# Job Market Skills Intelligence
+﻿# Job Market Skills Intelligence
 
+A Python-based Data Analytics project that analyzes job market trends, identifies in-demand skills, and evaluates resume compatibility with job descriptions.
 
+**GitHub Repository:** https://github.com/Geethika9512/job-skills-intel
 
-A Python-based Data Analytics project that analyzes job market trends, identifies in-demand technical skills, and evaluates resume compatibility with job descriptions.
+## Project Overview
 
+Job Market Skills Intelligence (JSI) helps users understand skill demands across job postings and assess how well a resume matches a particular job description.
 
+The project combines data cleaning, NLP-based skill extraction, DuckDB analytics, resume matching, and an interactive Streamlit dashboard.
 
-\## Project Overview
+## Key Features
 
+- **Data Cleaning:** Standardizes job postings, handles missing values, and removes duplicates.
+- **Skill Extraction:** Uses spaCy PhraseMatcher and a curated skill taxonomy.
+- **Job Market Analytics:** Identifies top skills, monthly trends, and skill co-occurrence.
+- **Resume Matcher:** Compares resumes with job descriptions using skill coverage and TF-IDF similarity.
+- **Interactive Dashboard:** Visualizes job market insights and resume matching results.
+- **Automated Testing:** Includes unit and integration tests using pytest.
 
+## Project Results
 
-Job Market Skills Intelligence (JSI) helps users understand current skill demands across job postings and assess how well a resume matches a particular job description.
+| Metric | Result |
+|---|---:|
+| Combined job postings | 145,849 |
+| Cleaned job postings | 126,092 |
+| Extracted job-skill records | 110,819 |
+| Automated tests passed | 21 |
+| Test coverage | 98% |
 
+## Dashboard Screenshots
 
+### 1. Skill Demand Dashboard
 
-The project processes job posting datasets, extracts skills using NLP, performs analytics using DuckDB, and presents insights through an interactive Streamlit dashboard.
+![Skill Demand Dashboard](screenshots/skill-demand.jpg)
 
+### 2. Skill Analytics
 
+![Skill Analytics](screenshots/skill-analytics.jpg)
 
-\## Key Features
+### 3. Resume Matcher
 
+![Resume Matcher](screenshots/resume-matcher.jpg)
 
+## Technology Stack
 
-\- \*\*Data Cleaning:\*\* Standardizes job postings, handles missing values, and removes duplicates.
+- Python 3.11
+- Pandas
+- spaCy
+- DuckDB
+- Scikit-learn
+- pdfplumber
+- Streamlit
+- Plotly
+- Pytest
+- Ruff
 
-\- \*\*Skill Extraction:\*\* Uses spaCy PhraseMatcher and a curated skill taxonomy.
-
-\- \*\*Job Market Analytics:\*\* Identifies top skills, monthly trends, and skill co-occurrence.
-
-\- \*\*Resume Matcher:\*\* Compares resumes with job descriptions using skill coverage and TF-IDF similarity.
-
-\- \*\*Interactive Dashboard:\*\* Visualizes job market insights and resume matching results.
-
-\- \*\*Automated Testing:\*\* Includes unit and integration tests with pytest.
-
-
-
-\## Technology Stack
-
-
-
-\- Python 3.11
-
-\- Pandas
-
-\- spaCy
-
-\- DuckDB
-
-\- Scikit-learn
-
-\- pdfplumber
-
-\- Streamlit
-
-\- Plotly
-
-\- Pytest
-
-\- Ruff
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 job-skills-intel/
-
 ├── app/
-
-│   └── streamlit\_app.py
-
+│   └── streamlit_app.py
 ├── config/
-
-│   └── skills\_taxonomy.csv
-
+│   └── skills_taxonomy.csv
 ├── data/
-
 │   ├── raw/
-
 │   └── processed/
-
-├── eval/
-
 ├── scripts/
-
 ├── src/
-
 │   └── jsi/
-
 │       ├── analytics.py
-
 │       ├── clean.py
-
 │       ├── matcher.py
-
 │       ├── pipeline.py
-
-│       ├── resume\_parser.py
-
+│       ├── resume_parser.py
 │       └── skills.py
-
 ├── tests/
-
 ├── .gitignore
-
 ├── pyproject.toml
-
 ├── requirements.txt
-
 └── README.md
-
 ```
 
+## Installation
 
-
-\## Installation
-
-
-
-Clone the repository:
-
-
+### 1. Clone the repository
 
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
+git clone https://github.com/Geethika9512/job-skills-intel.git
 cd job-skills-intel
-
 ```
 
-
-
-Create a virtual environment:
-
-
+### 2. Create a virtual environment
 
 ```bash
-
 python -m venv .venv
-
 ```
 
-
-
-Activate it on Windows:
-
-
+### 3. Activate the environment (Windows PowerShell)
 
 ```powershell
-
-.venv\\Scripts\\Activate.ps1
-
+.venv\Scripts\Activate.ps1
 ```
 
-
-
-Install dependencies:
-
-
+### 4. Install dependencies
 
 ```bash
-
 python -m pip install -r requirements.txt
-
 ```
 
+### 5. Prepare the datasets
 
+Place the required source job-posting CSV files in `data/raw/`.
 
-\## Run the Dashboard
+The raw datasets and generated database are excluded from this GitHub repository.
 
-
+### 6. Run the dashboard
 
 ```bash
-
-streamlit run app/streamlit\_app.py
-
+streamlit run app/streamlit_app.py
 ```
 
-
-
-\## Run Tests
-
-
+## Run Tests
 
 ```bash
-
 python -m pytest --cov=jsi --cov-report=term-missing
-
 ```
 
+## Code Quality
 
-
-\## Code Quality
-
-
-
-Check code quality using Ruff:
-
-
+Run Ruff to check code quality:
 
 ```bash
-
 ruff check .
-
 ```
 
+## Resume Matching Methodology
 
+The resume matcher calculates an overall fit score using:
 
-\## Resume Matching Methodology
+- **Skill Coverage:** 70%
+- **TF-IDF Text Similarity:** 30%
 
+The application displays:
+- Overall resume match score
+- Skill coverage
+- Text similarity
+- Matched skills
+- Missing skills
 
+PDF resumes are processed using pdfplumber, while TXT files are also supported.
 
-The resume matcher calculates a fit score using:
+## Testing Results
 
+- 21 automated tests passed.
+- Overall test coverage: 98%.
 
-
-\- Skill Coverage: 70%
-
-\- TF-IDF Text Similarity: 30%
-
-
-
-It displays the overall match score, matched skills, and missing skills.
-
-
-
-\## Testing
-
-
-
-\- 21 automated tests passed.
-
-\- Overall test coverage: 98%.
-
-
-
-\## Project Status
-
-
+## Project Status
 
 Developed as part of a Data Analytics Internship project at Techyred Software Labs.
