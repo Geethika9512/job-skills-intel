@@ -187,6 +187,4 @@ PDF resumes are processed using pdfplumber, while TXT files are also supported.
 - 21 automated tests passed.
 - Overall test coverage: 98%.
 
-## Project Status
 
-Developed as part of a Data Analytics Internship project at Techyred Software Labs.
